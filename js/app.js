@@ -155,14 +155,6 @@ class GeminiChatApp {
     // Clear current conversation
     el.btnClearChat.addEventListener('click', () => this.handleClearCurrentChat());
 
-    // Welcome prompt card delegation
-    el.promptGrid.addEventListener('click', (event) => {
-      const card = event.target.closest('.prompt-card[data-prompt]');
-      if (!card) return;
-      const promptText = card.dataset.prompt;
-      this.submitMessage(promptText);
-    });
-
     // Message list delegation (copy response, copy code, regenerate)
     el.messagesList.addEventListener('click', (event) => {
       const btn = event.target.closest('button[data-action]');

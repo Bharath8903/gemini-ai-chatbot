@@ -107,15 +107,6 @@
     font-size: 0.9rem;
   }
 
-  .prompt-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .prompt-card {
-    padding: 13px 14px;
-  }
-
   .api-setup-banner {
     flex-direction: column;
     align-items: flex-start;

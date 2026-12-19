@@ -87,29 +87,5 @@ export const APP_CONFIG = Object.freeze({
     systemInstruction: 'gemini_chat_system_instruction',
     sidebarCollapsed: 'gemini_chat_sidebar_collapsed',
   }),
-
-  // Default welcome screen prompt cards
-  examplePrompts: Object.freeze([
-    Object.freeze({
-      icon: 'code',
-      title: 'Debug & refactor code',
-      prompt: 'Explain the difference between debounce and throttle in JavaScript, and write clean ES6+ examples for both.',
-    }),
-    Object.freeze({
-      icon: 'spark',
-      title: 'Brainstorm product ideas',
-      prompt: 'Give me 5 practical weekend web app ideas that only require HTML, CSS, and Vanilla JavaScript.',
-    }),
-    Object.freeze({
-      icon: 'write',
-      title: 'Summarize & structure notes',
-      prompt: 'Create a clear, structured 4-week study roadmap for mastering modern CSS Grid, Flexbox, and responsive design.',
-    }),
-    Object.freeze({
-      icon: 'compass',
-      title: 'Explain a complex topic',
-      prompt: 'Explain how HTTPS and TLS handshakes keep browser communication secure, using a simple analogy and a step-by-step list.',
-    }),
-  ]),
 });
 

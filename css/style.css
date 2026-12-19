@@ -915,66 +915,6 @@ button:disabled {
   font-size: 0.82rem;
 }
 
-/* Example Prompt Cards */
-.prompt-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.prompt-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 16px 18px;
-  border-radius: var(--radius-md);
-  text-align: left;
-  background: var(--bg-surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-subtle);
-  transition:
-    transform var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast),
-    background-color var(--duration-fast),
-    box-shadow var(--duration-fast);
-}
-
-.prompt-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(129, 140, 248, 0.45);
-  background: var(--bg-surface-elevated);
-  box-shadow: var(--shadow-md);
-}
-
-.prompt-card:active {
-  transform: translateY(0);
-}
-
-.prompt-card-icon {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9px;
-  background: var(--gradient-accent-soft);
-  color: var(--accent-primary);
-}
-
-.prompt-card-title {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.prompt-card-text {
-  font-size: 0.83rem;
-  color: var(--text-secondary);
-  line-height: 1.45;
-}
-
 /* ==========================================================================
    Messages Feed
    ========================================================================== */

@@ -653,7 +653,6 @@ export class ChatUI {
       welcomeScreen: document.getElementById('welcome-screen'),
       apiSetupBanner: document.getElementById('api-setup-banner'),
       btnBannerSettings: document.getElementById('btn-banner-settings'),
-      promptGrid: document.getElementById('prompt-grid'),
       messagesList: document.getElementById('messages-list'),
       btnScrollBottom: document.getElementById('btn-scroll-bottom'),
 
@@ -709,23 +708,6 @@ export class ChatUI {
       opt.value = model.id;
       opt.textContent = model.label;
       this.el.modelSelect.appendChild(opt);
-    }
-
-    // Populate welcome screen example prompt cards
-    this.el.promptGrid.textContent = '';
-    for (const item of APP_CONFIG.examplePrompts) {
-      const card = el('button', 'prompt-card');
-      card.type = 'button';
-      card.dataset.prompt = item.prompt;
-
-      const iconWrap = el('span', 'prompt-card-icon');
-      iconWrap.appendChild(createIcon(item.icon, 16));
-
-      const title = el('span', 'prompt-card-title', item.title);
-      const text = el('span', 'prompt-card-text', item.prompt);
-
-      card.append(iconWrap, title, text);
-      this.el.promptGrid.appendChild(card);
     }
 
     this.setupDialogBackdropDismiss(this.el.settingsModal);
