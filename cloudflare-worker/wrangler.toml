@@ -1,0 +1,17 @@
+name = "gemini-ai-chatbot-worker"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Non-secret configuration variables
+# Secrets (CF_AIG_TOKEN, and optional GEMINI_API_KEY) MUST be added with:
+#   npx wrangler secret put CF_AIG_TOKEN
+[vars]
+CF_ACCOUNT_ID = "036de4f82f6c830d3583e70f63428f4a"
+CF_GATEWAY_NAME = "gemini-chatbot"
+CF_PROVIDER = "google-ai-studio"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+# Replace YOUR-GITHUB-USERNAME with your actual GitHub username before deploying!
+# Include localhost origins only while testing locally.
+ALLOWED_ORIGINS = "https://bharath8903.github.io"
+

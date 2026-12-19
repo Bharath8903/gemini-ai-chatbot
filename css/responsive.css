@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Gemini AI Chatbot — Responsive Styles
+   Handles tablet & mobile sidebar drawer, compact headers, and touch UX.
+   ========================================================================== */
+
+/* Tablet & Below: Sidebar becomes a slide-over drawer */
+@media (max-width: 900px) {
+  .app-shell,
+  .app-shell.sidebar-collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(300px, 84vw);
+    transform: translateX(-100%);
+    opacity: 1;
+    pointer-events: none;
+    box-shadow: var(--shadow-lg);
+    border-right: 1px solid var(--border-strong);
+  }
+
+  .app-shell.sidebar-mobile-open .sidebar {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .app-shell.sidebar-mobile-open .sidebar-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Always show hamburger button on mobile/tablet */
+  .app-shell:not(.sidebar-collapsed) #btn-expand-sidebar {
+    display: inline-flex;
+  }
+
+  .mobile-only {
+    display: inline-flex;
+  }
+
+  .shortcut-hint {
+    display: none;
+  }
+
+  /* Always show delete button softly on touch devices */
+  .conv-delete-btn {
+    opacity: 0.65;
+  }
+
+  .chat-title {
+    max-width: 220px;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 640px) {
+  .topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .chat-title {
+    font-size: 0.92rem;
+    max-width: 140px;
+  }
+
+  .model-badge {
+    display: none;
+  }
+
+  #api-status-text {
+    display: none;
+  }
+
+  .api-status-pill {
+    padding: 8px;
+  }
+
+  .chat-viewport {
+    padding: 16px 12px 24px;
+  }
+
+  .welcome-screen {
+    gap: 20px;
+    padding: 10px 0 16px;
+  }
+
+  .welcome-logo-wrap {
+    width: 56px;
+    height: 56px;
+  }
+
+  .welcome-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .welcome-heading {
+    font-size: 1.55rem;
+  }
+
+  .welcome-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .prompt-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .prompt-card {
+    padding: 13px 14px;
+  }
+
+  .api-setup-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .message-row {
+    gap: 8px;
+  }
+
+  .message-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
+  .message-content-col {
+    max-width: 88%;
+  }
+
+  .message-row.is-assistant .message-content-col {
+    max-width: 90%;
+  }
+
+  .message-bubble {
+    padding: 10px 13px;
+    font-size: 0.91rem;
+  }
+
+  .message-row.is-assistant .message-bubble {
+    padding: 12px 14px;
+  }
+
+  .msg-actions {
+    opacity: 1;
+  }
+
+  .composer-area {
+    padding: 8px 10px 10px;
+  }
+
+  .composer-box {
+    padding: 10px 10px 8px 13px;
+    border-radius: var(--radius-md);
+  }
+
+  .composer-hint,
+  .meta-divider {
+    display: none;
+  }
+
+  .disclaimer {
+    font-size: 0.68rem;
+  }
+
+  .scroll-bottom-btn {
+    bottom: 132px;
+  }
+
+  .modal {
+    max-width: calc(100vw - 16px);
+  }
+
+  .modal-card {
+    max-height: 90vh;
+  }
+
+  .modal-body {
+    padding: 14px 16px;
+  }
+
+  .danger-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toast-container {
+    right: 12px;
+    left: 12px;
+    bottom: 14px;
+    max-width: none;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 380px) {
+  .chat-title {
+    max-width: 110px;
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+
+  .button-row > button {
+    width: 100%;
+  }
+}
+

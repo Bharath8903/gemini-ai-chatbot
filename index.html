@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A modern, privacy-conscious Gemini AI Chatbot built purely with HTML5, CSS3, and Vanilla ES6+ JavaScript." />
+  <meta name="color-scheme" content="dark light" />
+  <title>Gemini AI Chatbot</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <!-- Apply saved theme before first paint to prevent flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('gemini_chat_theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Subtle ambient gradient backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <span class="ambient-orb orb-3"></span>
+  </div>
+
+  <!-- Mobile sidebar scrim -->
+  <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+  <div id="app-shell" class="app-shell">
+    <!-- Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Chat navigation">
+      <div class="sidebar-header">
+        <a href="#top" class="brand" id="brand-home" aria-label="Gemini AI Home">
+          <img src="./assets/logo.svg" alt="" class="brand-logo" width="32" height="32" />
+          <div class="brand-text">
+            <span class="brand-name">Gemini AI</span>
+            <span class="brand-tag">Chat Studio</span>
+          </div>
+        </a>
+        <button
+          type="button"
+          id="btn-collapse-sidebar"
+          class="icon-btn"
+          title="Collapse sidebar"
+          aria-label="Collapse sidebar"
+          aria-expanded="true"
+          aria-controls="sidebar"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <line x1="9" y1="3" x2="9" y2="21" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" id="btn-new-chat" class="btn-new-chat">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>New Chat</span>
+          <kbd class="shortcut-hint" aria-hidden="true">⌘K</kbd>
+        </button>
+
+        <div class="search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            id="search-conversations"
+            class="search-input"
+            placeholder="Search conversations…"
+            aria-label="Search conversations"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button
+            type="button"
+            id="btn-clear-search"
+            class="search-clear"
+            aria-label="Clear search"
+            title="Clear search"
+            hidden
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="conversation-nav" aria-label="Recent conversations">
+        <div id="conversation-list" class="conversation-list" role="list">
+          <!-- Populated dynamically by js/ui.js -->
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button
+          type="button"
+          id="btn-theme-toggle"
+          class="footer-btn"
+          aria-label="Toggle color theme"
+          title="Toggle dark/light theme"
+        >
+          <span class="footer-btn-icon" id="theme-icon" aria-hidden="true"></span>
+          <span id="theme-label">Light Mode</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-open-settings"
+          class="footer-btn"
+          aria-label="Open settings"
+          title="API key & settings"
+        >
+          <span class="footer-btn-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </span>
+          <span>Settings</span>
+          <span id="sidebar-api-dot" class="status-dot is-missing" title="API key not set" aria-hidden="true"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area" id="top">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            id="btn-expand-sidebar"
+            class="icon-btn"
+            title="Toggle sidebar"
+            aria-label="Open sidebar"
+            aria-expanded="true"
+            aria-controls="sidebar"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <div class="topbar-title-group">
+            <h1 id="chat-title" class="chat-title">New Chat</h1>
+            <button type="button" id="model-badge" class="model-badge" title="Change model in Settings">
+              <span class="model-spark" aria-hidden="true">✦</span>
+              <span id="model-badge-label">gemini-3.8-flash</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button
+            type="button"
+            id="btn-api-status"
+            class="api-status-pill is-missing"
+            title="Configure Gemini API key"
+          >
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="api-status-text">Add API Key</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-clear-chat"
+            class="icon-btn"
+            title="Clear current conversation"
+            aria-label="Clear current conversation"
+            disabled
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <path d="M10 11v6M14 11v6" />
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="btn-header-new-chat"
+            class="icon-btn mobile-only"
+            title="New Chat"
+            aria-label="Start new chat"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Chat Viewport -->
+      <section
+        id="chat-viewport"
+        class="chat-viewport"
+        aria-label="Conversation messages"
+      >
+        <div class="chat-container">
+          <!-- Welcome Screen -->
+          <div id="welcome-screen" class="welcome-screen">
+            <div class="welcome-hero">
+              <div class="welcome-logo-wrap" aria-hidden="true">
+                <img src="./assets/logo.svg" alt="" class="welcome-logo" width="60" height="60" />
+              </div>
+              <h2 class="welcome-heading">
+                How can I help you <span class="gradient-text">create today?</span>
+              </h2>
+              <p class="welcome-subtitle">
+                Ask anything — brainstorm ideas, write clean code, summarize notes, or explore complex topics with Gemini.
+              </p>
+            </div>
+
+            <div id="api-setup-banner" class="api-setup-banner" role="region" aria-label="API setup notice" hidden>
+              <div class="banner-content">
+                <span class="banner-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Cloudflare Worker backend is not ready.</strong>
+                  <p>Set <code>workerBaseUrl</code> in <code>js/config.js</code> and add <code>CF_AIG_TOKEN</code> as a Worker secret.</p>
+                </div>
+              </div>
+              <button type="button" id="btn-banner-settings" class="btn-secondary btn-sm">Open Settings</button>
+            </div>
+
+            <div id="prompt-grid" class="prompt-grid" aria-label="Example prompts">
+              <!-- Populated dynamically by js/ui.js -->
+            </div>
+          </div>
+
+          <!-- Messages Feed -->
+          <div
+            id="messages-list"
+            class="messages-list"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions text"
+            hidden
+          ></div>
+        </div>
+      </section>
+
+      <!-- Scroll to bottom floating button -->
+      <button
+        type="button"
+        id="btn-scroll-bottom"
+        class="scroll-bottom-btn"
+        aria-label="Scroll to latest message"
+        title="Scroll to bottom"
+        hidden
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+
+      <!-- Bottom Composer -->
+      <footer class="composer-area">
+        <div class="composer-container">
+          <form id="chat-form" class="composer-box" novalidate>
+            <label for="message-input" class="sr-only">Message Gemini</label>
+            <textarea
+              id="message-input"
+              class="message-input"
+              rows="1"
+              placeholder="Message Gemini…"
+              maxlength="12000"
+              aria-describedby="composer-meta-hint"
+            ></textarea>
+
+            <div class="composer-toolbar">
+              <div class="composer-meta">
+                <span id="char-counter" class="char-counter" aria-live="polite">0 / 12,000</span>
+                <span class="meta-divider" aria-hidden="true">·</span>
+                <span id="composer-meta-hint" class="composer-hint">
+                  <kbd>Enter</kbd> to send · <kbd>Shift + Enter</kbd> new line
+                </span>
+              </div>
+
+              <div class="composer-buttons">
+                <button
+                  type="button"
+                  id="btn-stop"
+                  class="btn-stop"
+                  title="Stop generating"
+                  aria-label="Stop generating response"
+                  hidden
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="5" y="5" width="14" height="14" rx="2.5" />
+                  </svg>
+                  <span>Stop</span>
+                </button>
+
+                <button
+                  type="submit"
+                  id="btn-send"
+                  class="btn-send"
+                  title="Send message"
+                  aria-label="Send message"
+                  disabled
+                >
+                  <svg class="send-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                  <span class="spinner" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <p class="disclaimer">
+            Gemini can make mistakes. Verify important information. Requests route securely through your Cloudflare Worker to Cloudflare AI Gateway.
+          </p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <dialog id="settings-modal" class="modal" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="settings-title" class="modal-title">Settings</h2>
+          <p class="modal-subtitle">Configure your Gemini API connection, model, and preferences.</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-settings" aria-label="Close settings" title="Close">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- API Key Section -->
+        <section class="settings-section" aria-labelledby="sec-api">
+          <div class="section-heading-row">
+            <h3 id="sec-api" class="section-title">Cloudflare AI Gateway &amp; Optional Key</h3>
+            <span id="modal-key-badge" class="badge badge-warning">Checking gateway…</span>
+          </div>
+
+          <p class="section-desc">
+            Requests route through your Cloudflare Worker (<code>POST /api/chat</code>) using the server-side
+            <code>CF_AIG_TOKEN</code> secret. Only enter a
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>
+            key below if your gateway is not configured with BYOK or a Worker <code>GEMINI_API_KEY</code> secret.
+          </p>
+
+          <div class="security-alert" role="note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>
+              <strong>Security note:</strong> Never paste your Cloudflare token (<code>CF_AIG_TOKEN</code>) here — store it strictly as a Cloudflare Worker secret. Optional browser keys stored in LocalStorage are not secret.
+            </span>
+          </div>
+
+          <div class="field-group">
+            <label for="api-key-input" class="field-label">Optional Google AI Studio API Key <span class="label-optional">(BYOK fallback only)</span></label>
+            <div class="input-with-action">
+              <input
+                type="password"
+                id="api-key-input"
+                class="text-input"
+                placeholder="Paste your Gemini API key (e.g. AIza…)"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button
+                type="button"
+                id="btn-toggle-key"
+                class="icon-btn input-action-btn"
+                aria-label="Show API key"
+                title="Show API key"
+              >
+                <svg id="eye-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" id="btn-save-key" class="btn-primary">Save API Key</button>
+            <button type="button" id="btn-test-key" class="btn-secondary">Test Connection</button>
+            <button type="button" id="btn-remove-key" class="btn-danger-outline" disabled>Remove Key</button>
+          </div>
+          <p id="key-test-feedback" class="field-feedback" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <!-- Model & Prompt Section -->
+        <section class="settings-section" aria-labelledby="sec-model">
+          <h3 id="sec-model" class="section-title">Model &amp; Behavior</h3>
+
+          <div class="field-group">
+            <label for="model-select" class="field-label">Gemini Model</label>
+            <select id="model-select" class="select-input">
+              <!-- Populated dynamically by js/ui.js -->
+            </select>
+          </div>
+
+          <div class="field-group" id="custom-model-group" hidden>
+            <label for="custom-model-input" class="field-label">Custom Model ID</label>
+            <input
+              type="text"
+              id="custom-model-input"
+              class="text-input"
+              placeholder="e.g. gemini-3.8-flash"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="system-instruction-input" class="field-label">System Instruction <span class="label-optional">(Optional)</span></label>
+            <textarea
+              id="system-instruction-input"
+              class="textarea-input"
+              rows="2"
+              maxlength="2000"
+              placeholder="Guide Gemini’s tone, formatting, or role across conversations…"
+            ></textarea>
+          </div>
+        </section>
+
+        <!-- Appearance Section -->
+        <section class="settings-section" aria-labelledby="sec-theme">
+          <h3 id="sec-theme" class="section-title">Appearance</h3>
+          <div class="theme-picker" role="radiogroup" aria-label="Choose color theme">
+            <label class="theme-card">
+              <input type="radio" name="theme-choice" value="dark" checked />
+              <span class="theme-card-content">
+                <span class="theme-swatch swatch-dark" aria-hidden="true"></span>
+                <span class="theme-card-label">Dark</span>
+              </span>
+            </label>
+            <label class="theme-card">
+              <input type="radio" name="theme-choice" value="light" />
+              <span class="theme-card-content">
+                <span class="theme-swatch swatch-light" aria-hidden="true"></span>
+                <span class="theme-card-label">Light</span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Data & History Section -->
+        <section class="settings-section" aria-labelledby="sec-data">
+          <h3 id="sec-data" class="section-title">Chat Data</h3>
+          <div class="danger-row">
+            <div>
+              <strong>Clear all chat history</strong>
+              <p class="section-desc">Permanently removes all saved conversations from this browser.</p>
+            </div>
+            <button type="button" id="btn-clear-all-history" class="btn-danger-outline">Clear All</button>
+          </div>
+        </section>
+
+        <!-- Application Info -->
+        <section class="settings-section settings-about" aria-labelledby="sec-about">
+          <h3 id="sec-about" class="section-title">About</h3>
+          <dl class="about-grid">
+            <div>
+              <dt>Application</dt>
+              <dd>Gemini AI Chatbot</dd>
+            </div>
+            <div>
+              <dt>Version</dt>
+              <dd id="app-version">1.0.0</dd>
+            </div>
+            <div>
+              <dt>Tech Stack</dt>
+              <dd>HTML5 · CSS3 · Vanilla ES6+</dd>
+            </div>
+            <div>
+              <dt>Backend</dt>
+              <dd>Cloudflare Worker → AI Gateway</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Confirmation Modal -->
+  <dialog id="confirm-modal" class="modal modal-compact" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="confirm-title" class="modal-title">Confirm action</h2>
+        <button type="button" class="icon-btn" id="btn-confirm-close" aria-label="Cancel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" class="confirm-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-confirm-cancel" class="btn-secondary">Cancel</button>
+        <button type="button" id="btn-confirm-ok" class="btn-danger">Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ES6 Module Entrypoint -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
+

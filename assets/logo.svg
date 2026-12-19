@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Gemini AI Chatbot Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="50%" stop-color="#172554" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="48%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#e879f9" />
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+  <circle cx="32" cy="32" r="22" fill="url(#glowGrad)" />
+  <path
+    d="M32 10C32.8 22.2 41.8 31.2 54 32C41.8 32.8 32.8 41.8 32 54C31.2 41.8 22.2 32.8 10 32C22.2 31.2 31.2 22.2 32 10Z"
+    fill="url(#sparkGrad)"
+  />
+  <circle cx="48" cy="16" r="3" fill="#e0e7ff" opacity="0.9" />
+  <circle cx="17" cy="47" r="1.8" fill="#7dd3fc" opacity="0.8" />
+</svg>
+

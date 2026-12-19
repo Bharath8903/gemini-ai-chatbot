@@ -1,0 +1,6 @@
+# Local development secrets for `npx wrangler dev` (NEVER commit .dev.vars!)
+CF_AIG_TOKEN=your_cloudflare_ai_gateway_token_here
+
+# Optional: Only set if your Google AI Studio key is NOT stored in Cloudflare AI Gateway BYOK
+# GEMINI_API_KEY=
+
